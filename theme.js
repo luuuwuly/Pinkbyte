@@ -61,18 +61,19 @@ header{background:linear-gradient(white,#ffd0e7,#ffe3f1);margin:0 -15px 8px;padd
 #pair canvas{width:54px;height:54px;object-fit:contain}
 #pet img{max-height:62px;object-fit:contain}
 #pet img[src*="tenor.com/"],#pet img{image-rendering:auto}
-:host([night]){color:#ffedf7;accent-color:#ffa3ce;color-scheme:dark}
-:host([night]) :is(#gear,#panel){background:linear-gradient(#432c42,#241923);border-color:#ac7795;box-shadow:0 5px 20px #160a1559;color:#ffe9f5}
-:host([night]) :is(select,#panel button:not(#close)){background:#52364c;color:#fff1fa;border-color:#ab7895}
-:host([night]) :is(small,#info,#match,#panel h2,#panel h3,#close){color:#ffc4e1}
-:host([night]) #player{background:linear-gradient(#ad91a3,#73596d 25%,#483144 72%,#352334);border-color:#94758d}
-:host([night]) .lcd{background:linear-gradient(#48283d,#65364f);color:#fff1f7;box-shadow:inset 0 3px 8px #291327,0 1px #e5b2cb}
-:host([night]) .wheel button{color:#544156}
-:host([night]) .cloud path,:host([night]) #past path{fill:#372338;stroke:#956980}
-:host([night]) #bubble #active,:host([night]) #past span{color:#ffe1f2}
-:host([night]) #artist{background:linear-gradient(#854365,#60314d);color:white;box-shadow:none}
-:host([night]) #panel header{background:linear-gradient(#794664,#512c49);border-color:#97617f;color:white}
-:host([night]) #moods{background:#2c1a2c;border-color:#885b79}
+:host([night]){color:#fff3f6;accent-color:#ffacc9;color-scheme:dark}
+:host([night]) :is(#gear,#panel){background:#232325;border-color:#65505a;color:#ffedf4;box-shadow:0 6px 24px #0005}
+:host([night]) :is(select,#panel button:not(#close)){background:#363538;color:#fff5f8;border-color:#78626b}
+:host([night]) :is(small,#info,#match,#panel h2,#panel h3,#close){color:#ffc2d7}
+:host([night]) #player{background:linear-gradient(#99999d,#535355 24%,#29292c 76%,#171718);border-color:#929296}
+:host([night]) .lcd{background:linear-gradient(#2b2729,#3e2b33);color:#ffd4e3;box-shadow:inset 0 3px 8px #100b0e,0 1px #f3b4ca}
+:host([night]) .wheel button{color:#484649}
+:host([night]) #stage{background:var(--pb-paper);background-attachment:fixed}
+:host([night]) :is(#bubble,#past) path{fill:#28282b;stroke:#f4b7ce}
+:host([night]) #bubble #active,:host([night]) #past span{color:#ffd5e3}
+:host([night]) #artist{background:linear-gradient(#ffe1ed,#ffaccb);color:#38212a;box-shadow:none}
+:host([night]) #panel header{background:linear-gradient(#4c3c42,#2f292c);border-color:#865569;color:#ffd5e3}
+:host([night]) #moods{background:#18181a;border-color:#59474e}
 </style>
  <div id="dock" hidden><div id="player">
  <div class="wheel"><i></i><button id="up" title="Volume up">+</button><i></i><button class="skip" id="prev" title="Previous track">◀◀</button><button id="play" title="Play">▶</button><button class="skip" id="next" title="Next track">▶▶</button><i></i><button id="down" title="Volume down">−</button></div>
@@ -107,6 +108,67 @@ header{background:linear-gradient(white,#ffd0e7,#ffe3f1);margin:0 -15px 8px;padd
  for(const [id,name] of Object.entries(flags))$('options').insertAdjacentHTML('beforeend','<label>'+name+'<input type="checkbox" id="'+id+'"></label>');
  if(!localStorage.getItem(key)?.includes('"mood"')&&(localStorage.getItem(key+'.left')||localStorage.getItem(key+'.right')))cfg.mood='Custom';
  const html=document.documentElement;
+ // Marketplace can cache the light stylesheet separately from the script.
+ const skin=document.createElement('style');
+ skin.id='pinkbyte-night';
+ skin.textContent=`html[data-pb-dark]:root {
+ color-scheme:dark;
+ --pb-night:radial-gradient(circle,#ffd4e2 4px,transparent 4.8px) 0 0/52px 52px,radial-gradient(circle,#ffd4e2 4px,transparent 4.8px) 26px 26px/52px 52px,#242224;
+ --pb-surface:#202022;--pb-line:#54464c;--pb-rose:#ffafca;
+ --spice-text:#fff5f8!important;--spice-rgb-text:255,245,248!important;
+--spice-subtext:#d7cdd1!important;--spice-rgb-subtext:215,205,209!important;
+--spice-main:#202022!important;--spice-rgb-main:32,32,34!important;
+--spice-main-elevated:#2b2a2d!important;--spice-rgb-main-elevated:43,42,45!important;
+--spice-main-transition:#242426!important;--spice-rgb-main-transition:36,36,38!important;
+--spice-highlight:#38363a!important;--spice-rgb-highlight:56,54,58!important;
+--spice-highlight-elevated:#484044!important;--spice-rgb-highlight-elevated:72,64,68!important;
+--spice-sidebar:#232325!important;--spice-rgb-sidebar:35,35,37!important;
+--spice-player:#1e1e20!important;--spice-rgb-player:30,30,32!important;
+--spice-card:#302f32!important;--spice-rgb-card:48,47,50!important;
+--spice-shadow:#080809!important;--spice-rgb-shadow:8,8,9!important;
+--spice-selected-row:#ffafca!important;--spice-rgb-selected-row:255,175,202!important;
+--spice-button:#ffa8c6!important;--spice-rgb-button:255,168,198!important;
+--spice-button-active:#ffd1e1!important;--spice-rgb-button-active:255,209,225!important;
+--spice-button-disabled:#886b77!important;--spice-rgb-button-disabled:136,107,119!important;
+--spice-tab-active:#573743!important;--spice-rgb-tab-active:87,55,67!important;
+--spice-notification:#ffb6cf!important;--spice-rgb-notification:255,182,207!important;
+--spice-notification-error:#a93b51!important;--spice-rgb-notification-error:169,59,81!important;
+--spice-misc:#c3aab3!important;--spice-rgb-misc:195,170,179!important;
+--spice-play-button:#ffafca!important;--spice-rgb-play-button:255,175,202!important;
+--spice-play-button-active:#ffd3e1!important;--spice-rgb-play-button-active:255,211,225!important;
+--spice-on-button:#28161c!important;--spice-rgb-on-button:40,22,28!important;
+--spice-on-button-active:#28161c!important;--spice-rgb-on-button-active:40,22,28!important;
+--spice-on-play-button:#28161c!important;--spice-rgb-on-play-button:40,22,28!important;
+--spice-on-play-button-active:#28161c!important;--spice-rgb-on-play-button-active:40,22,28!important;
+}
+html[data-pb-dark]:root :is(body,#main,.Root,.Root__top-container,.Root__main-view,.Root__right-sidebar,.Root__nav-bar,.Root__now-playing-bar,.Root__globalNav,.encore-dark-theme,.encore-light-theme,.encore-base-set,.encore-inverted-light-set,.encore-inverted-dark-set,[role=dialog],[role=menu]){
+ --background-base:#202022!important;--background-highlight:#383337!important;--background-press:#161617!important;--background-elevated-base:#29292b!important;--background-elevated-highlight:#41383b!important;--background-elevated-press:#252426!important;--background-tinted-base:#ffffff10!important;--background-tinted-highlight:#ffffff22!important;
+ --text-base:#fff5f8!important;--text-subdued:#d7cdd1!important;--text-bright-accent:#ffafca!important;--essential-base:#ffedf3!important;--essential-subdued:#cfc2c7!important;--essential-bright-accent:#ffafca!important;
+ color:#fff5f8
+}
+html[data-pb-dark]:root :is(body,.Root__top-container,.Root__main-view,.main-view-container__scroll-node,.Root__lyrics-cinema,.Root__cinema-view:has(.J4_kkGYm5hjbZlztykxr),[data-testid=lyrics-container],[style*="--lyrics-color-background"],.Ii0P5lvVrAzHgsutQTVz,.Root__nav-bar,.Root__right-sidebar,.Root__right-sidebar-overlay){
+ background:var(--pb-paper)!important;background-attachment:fixed!important;border-color:var(--pb-line)!important;
+ --lyrics-color-background:#242224!important;--lyrics-color-active:#ffb6cf!important;--lyrics-color-inactive:#dfd3d8!important
+}
+html[data-pb-dark]:root :is(.main-view-container,.main-view-container__scroll-node-child,.main-home-homeHeader,.main-entityHeader-backgroundColor,.main-entityHeader-background,.main-entityHeader-overlay,.main-actionBarBackground-background,.playlist-playlist-actionBarBackground-background,.main-topBar-overlay,.main-topBar-mixingBackground,.main-trackList-trackListContainer),html[data-pb-dark]:root .main-topBar-background:after{
+ background:transparent!important
+}
+html[data-pb-dark]:root :is(.main-trackList-trackList,.main-yourLibraryX-library,.main-yourLibraryX-libraryContainer,.main-yourLibraryX-libraryRootlist,.main-nowPlayingView-container,.main-nowPlayingView-mainContainer,.main-nowPlayingView-mainContainerV2,.main-nowPlayingView-panel,.main-nowPlayingView-queue,.Root__right-sidebar>div:not(:empty),[data-testid=queue-panel],.marketplace-grid,.main-shelf-shelf,.main-entityHeader-header,.main-actionBar-ActionBarRow,.main-view-container__mh-footer-container){
+ background:#202022f5!important;border-color:var(--pb-line)!important;color:#fff5f8!important
+}
+html[data-pb-dark]:root :is(.Root__globalNav,[data-testid=global-nav-bar],[data-testid=now-playing-bar],.Root__now-playing-bar,.main-nowPlayingBar-nowPlayingBar,.main-topBar-background,.main-topBar-container:has(.main-topBar-topbarContent),.main-trackList-trackListHeader,.main-trackList-trackListHeaderRow,.main-yourLibraryX-header,.main-yourLibraryX-rootListHeader,.main-home-filterChipsContainer,.main-nowPlayingView-headerContainerV2,.marketplace-header,.marketplace-tabBar,.marketplace-sort-bar){
+ background:linear-gradient(#343336,#1e1e20)!important;color:#ffe0eb!important;border-color:var(--pb-line)!important;box-shadow:inset 0 1px #ffffff1c!important
+}
+html[data-pb-dark]:root :is(.main-nowPlayingView-section,.marketplace-card,.marketplace-card-container,.main-card-card,.main-contextMenu-menu,.main-contextMenu-subMenu,[role=menu],[role=listbox],[role=dialog],.global-nav-search-input,.main-globalNav-searchInput,input[data-testid=search-input],input[role=combobox],.marketplace-search-bar){
+ background:#302f32!important;color:#fff5f8!important;border-color:#645259!important;box-shadow:none!important
+}
+html[data-pb-dark]:root :is([data-testid=tracklist-row] a,.main-trackList-rowTitle,.main-topBar-topbarContent,[data-testid=entity-header] h1,[data-testid=entity-header] :is(span,a,div),.marketplace-cardHeader,.marketplace-cardSubHeader,.main-shelf-title,.main-entityHeader-title,.main-nowPlayingWidget-trackInfo a){color:#fff5f8!important;text-shadow:0 1px 3px #151516}
+html[data-pb-dark]:root :is([data-testid=tracklist-row]:hover,.main-trackList-selected,.main-contextMenu-menuItemButton:hover,.marketplace-tabBar-active){background:#51343f!important;color:white!important}
+html[data-pb-dark]:root :is(.main-home-filterChipsSection,.main-shelf-header,.marketplace-sort-container,[data-testid=entity-header]){background:#202022ec!important}
+html[data-pb-dark]:root :is(.main-trackList-trackListHeader,.main-trackList-trackListHeaderRow){border-bottom:1px solid #55464c!important}
+`;
+ document.head.append(skin);
+
  function prefs(){ dancers();
  for(const id in defaults){if(id in flags)$(id).checked=cfg[id];else $(id).value=cfg[id]}
  html.toggleAttribute('data-pb-plain',!cfg.pixel);
@@ -115,10 +177,11 @@ header{background:linear-gradient(white,#ffd0e7,#ffe3f1);margin:0 -15px 8px;padd
  const dark=cfg.mode==='Dark';
  html.toggleAttribute('data-pb-dark',dark);host.toggleAttribute('night',dark);
  if(dark){
-  paper.Blush='linear-gradient(#552f48,#271722)';
-  paper.Lavender='linear-gradient(#463650,#201929)';
+  paper.Blush='linear-gradient(#50323c,#252426 52%,#171719)';
+  paper.Lavender='linear-gradient(#403b47,#272629 52%,#18181a)';
  }
- html.style.setProperty('--pb-paper',paper[cfg.paper]||'');
+ if(dark && paper.Custom)paper.Custom='linear-gradient(#10101285,#10101285),'+paper.Custom;
+ html.style.setProperty('--pb-paper',paper[cfg.paper]||(dark?'var(--pb-night)':''));
  $('look').parentElement.hidden=cfg.pack==='Pixel';
  try{localStorage.setItem(key,JSON.stringify(cfg))}catch{$('info').textContent='Preferences could not be saved.'}
  tick()

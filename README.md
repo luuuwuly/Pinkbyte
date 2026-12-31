@@ -20,6 +20,6 @@ This is an independent fan theme. Spotify, Spicetify, Tenor and the character ow
 
 ## Appearance and companions
 
-Open **♡ Pinkbyte** and choose **Appearance → Dark** for plum polka dots. Light stays the default. Blush and Lavender adapt too. Your custom wallpaper stays in place.
+Open **♡ Pinkbyte** and choose **Appearance → Dark** for pink polka dots on charcoal. Light stays the default. Blush and Lavender adapt too. Custom images stay in place with a dim overlay at night.
 
 Choose **Chiikawa → Companion look → Chiikawa Love**. Pick Perched or Following. Turn off Thinking when paused to keep the hearts visible while paused.

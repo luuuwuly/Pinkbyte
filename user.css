@@ -27,26 +27,3 @@ html:not([data-pb-plain]) :is([data-testid="entity-header"] h1,[data-testid="sea
 :is(.Root__lyrics-cinema,[data-testid="lyrics-container"],[style*="--lyrics-color-background"],.Ii0P5lvVrAzHgsutQTVz){--lyrics-color-background:#ffe4f1!important;--lyrics-color-active:#a42762!important;--lyrics-color-inactive:#744e65!important}
 .Ii0P5lvVrAzHgsutQTVz,[data-testid="lyrics-container"]{background:var(--pb-paper)!important}
 [data-pb-chat] :is(.J4_kkGYm5hjbZlztykxr,.lyrics-line,.lyrics-lyricsContent-text,.lyrics-line--active,[data-testid="lyrics-line-always-visible"]){opacity:0!important;pointer-events:none!important}
-
-/* Plum polka dots */
-html[data-pb-dark]{
- color-scheme:dark;
- --pb-paper:radial-gradient(circle,#dd97bf36 3.5px,transparent 4px) 0 0/36px 36px,radial-gradient(circle,#dd97bf36 3.5px,transparent 4px) 18px 18px/36px 36px,linear-gradient(165deg,#58344f,#352138 52%,#201522);
- --spice-text:#fff0f8!important;--spice-subtext:#e4c2d7!important;--spice-main:#241923!important;--spice-main-elevated:#3d293b!important;--spice-main-transition:#362235!important;
- --spice-sidebar:#281a29!important;--spice-card:#432b40!important;--spice-player:#302030!important;--spice-highlight:#51334a!important;--spice-highlight-elevated:#603b56!important;
- --spice-button:#ff9aca!important;--spice-button-active:#ffc5df!important;--spice-tab-active:#743956!important;--spice-play-button:#ff9aca!important;--spice-on-play-button:#321625!important;
- --spice-rgb-main:36,25,35!important;--spice-rgb-text:255,240,248!important;--spice-rgb-card:67,43,64!important;--spice-rgb-sidebar:40,26,41!important;--spice-rgb-button:255,154,202!important
-}
-html[data-pb-dark] :is(.Root__top-container,.Root__main-view,.Root__right-sidebar,.Root__nav-bar,.main-view-container__scroll-node,.marketplace-main,.Root__lyrics-cinema,[data-testid=lyrics-container],.Ii0P5lvVrAzHgsutQTVz){
- --background-base:#281a29;--background-highlight:#51334a;--background-elevated-base:#432b40;--text-base:#fff0f8;--text-subdued:#e4c2d7;--text-bright-accent:#ffa5cf;color:#fff0f8
-}
-html[data-pb-dark] :is(.Root__globalNav,[data-testid=global-nav-bar],[data-testid=now-playing-bar],.main-topBar-background,.main-topBar-container:has(.main-topBar-topbarContent)){
- background:linear-gradient(#493045,#2b1b2b)!important;color:#ffedf8!important;border-color:#865978!important;box-shadow:inset 0 1px #ac759655!important
-}
-html[data-pb-dark] :is(.Root__nav-bar,.Root__right-sidebar,.main-trackList-trackList,.main-trackList-trackListHeader,.main-yourLibraryX-library,.marketplace-card,.main-nowPlayingView-section,.main-globalNav-searchInput,.global-nav-search-input,input[data-testid=search-input],input[role=combobox]){
- background:#2a1b29f5!important;color:#fff1fa!important;border-color:#80526e!important;box-shadow:none!important
-}
-html[data-pb-dark] :is([data-testid=tracklist-row] a,.main-trackList-rowTitle,.main-topBar-topbarContent,[data-testid=entity-header] h1,[data-testid=entity-header] :is(span,a,div)){color:#fff0f8!important}
-html[data-pb-dark] :is([data-testid=tracklist-row]:hover,.main-trackList-selected){background:#58374e!important}
-html[data-pb-dark] :is(.main-home-homeHeader,.main-actionBarBackground-background,.playlist-playlist-actionBarBackground-background){background:linear-gradient(#462b40,transparent)!important}
-html[data-pb-dark] :is(.Root__lyrics-cinema,[data-testid=lyrics-container],[style*="--lyrics-color-background"],.Ii0P5lvVrAzHgsutQTVz){--lyrics-color-background:#29182a!important;--lyrics-color-active:#ffbadd!important;--lyrics-color-inactive:#d6acc7!important;background:var(--pb-paper)!important}
