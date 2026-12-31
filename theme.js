@@ -61,6 +61,18 @@ header{background:linear-gradient(white,#ffd0e7,#ffe3f1);margin:0 -15px 8px;padd
 #pair canvas{width:54px;height:54px;object-fit:contain}
 #pet img{max-height:62px;object-fit:contain}
 #pet img[src*="tenor.com/"],#pet img{image-rendering:auto}
+:host([night]){color:#ffedf7;accent-color:#ffa3ce;color-scheme:dark}
+:host([night]) :is(#gear,#panel){background:linear-gradient(#432c42,#241923);border-color:#ac7795;box-shadow:0 5px 20px #160a1559;color:#ffe9f5}
+:host([night]) :is(select,#panel button:not(#close)){background:#52364c;color:#fff1fa;border-color:#ab7895}
+:host([night]) :is(small,#info,#match,#panel h2,#panel h3,#close){color:#ffc4e1}
+:host([night]) #player{background:linear-gradient(#ad91a3,#73596d 25%,#483144 72%,#352334);border-color:#94758d}
+:host([night]) .lcd{background:linear-gradient(#48283d,#65364f);color:#fff1f7;box-shadow:inset 0 3px 8px #291327,0 1px #e5b2cb}
+:host([night]) .wheel button{color:#544156}
+:host([night]) .cloud path,:host([night]) #past path{fill:#372338;stroke:#956980}
+:host([night]) #bubble #active,:host([night]) #past span{color:#ffe1f2}
+:host([night]) #artist{background:linear-gradient(#854365,#60314d);color:white;box-shadow:none}
+:host([night]) #panel header{background:linear-gradient(#794664,#512c49);border-color:#97617f;color:white}
+:host([night]) #moods{background:#2c1a2c;border-color:#885b79}
 </style>
  <div id="dock" hidden><div id="player">
  <div class="wheel"><i></i><button id="up" title="Volume up">+</button><i></i><button class="skip" id="prev" title="Previous track">◀◀</button><button id="play" title="Play">▶</button><button class="skip" id="next" title="Next track">▶▶</button><i></i><button id="down" title="Volume down">−</button></div>
@@ -73,6 +85,8 @@ header{background:linear-gradient(white,#ffd0e7,#ffe3f1);margin:0 -15px 8px;padd
  <button id="gear" aria-expanded="false">♡ Pinkbyte</button>
  <section id="panel" hidden><header>Pinkbyte.exe <button id="close" title="Close">×</button></header>
  <label>Character set<select id="pack"><option value="Chiikawa">Chiikawa</option><option value="Pixel">Sanrio / Pixel Art</option></select></label>
+ <label>Appearance<select id="mode"><option>Light</option><option>Dark</option></select></label>
+ <label>Companion look<select id="look"><option>Default</option><option>Chiikawa Love</option></select></label>
  <label>Companion<select id="buddy"><option>Perched</option><option>Following</option><option>Hidden</option></select></label>
  <label>Wallpaper<select id="paper"><option>Polka dots</option><option>Blush</option><option>Lavender</option><option>Custom</option></select></label>
  <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
@@ -82,22 +96,10 @@ header{background:linear-gradient(white,#ffd0e7,#ffe3f1);margin:0 -15px 8px;padd
  <div id="actions"><button id="reroll">Shuffle</button><button id="lockPair">Lock pair</button><button id="saveMood">Save for song</button><button id="clearMood">Forget mood</button></div>
  <small>Auto checks genre first, then song details and artist hints. Mix is the fallback.</small></div><div id="options"></div><div id="picks"><button id="leftPick">Left GIF</button><button id="rightPick">Right GIF</button><button id="originals">Clear uploads</button></div><input hidden type="file" id="leftFile" accept="image/gif,image/png,image/webp"><input hidden type="file" id="rightFile" accept="image/gif,image/png,image/webp"><label>Effect volume<input id="level" type="range" min="0" max="100"></label>
  <small id="info">Open Lyrics for synced messages. GIFs up to 1.5 MB per side. Reduced motion hides dancers.</small>
- <small>Optional · Send a random installation ID once to Lulu’s site. Only its hash is saved for counting. No account or listening data.</small><button id="countMe">Count my installation</button><button id="reset">Reset preferences</button></section>`;
+<button id="reset">Reset preferences</button></section>`;
  document.body.append(host);
- const $=id=>root.getElementById(id),key='pinkbyte.v1',defaults={pack:'Chiikawa',mood:'Auto',thinking:true,buddy:'Perched',paper:'Polka dots',pixel:true,bounce:true,dancers:true,bubbleOn:true,custom:true,tones:false,clicks:false,level:25};
- const countKey='pinkbyte.activation.v1',countButton=$('countMe');
- if(localStorage.getItem(countKey+'.sent'))countButton.hidden=true;
- countButton.onclick=async()=>{
-  countButton.disabled=true;
-  try{
-   const id=localStorage.getItem(countKey)||crypto.randomUUID();
-   localStorage.setItem(countKey,id);
-   const r=await fetch('https://luuuwuly.luushelf.workers.dev/theme-count',{method:'POST',body:'pinkbyte:'+id,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
-   if(r.status!==204)throw Error();
-   localStorage.setItem(countKey+'.sent','1');countButton.textContent='Counted · thank you!';
-  }catch{countButton.disabled=false;countButton.textContent='Could not send · retry'}
- };
-
+ const $=id=>root.getElementById(id),key='pinkbyte.v1',defaults={mode:'Light',look:'Default',pack:'Chiikawa',mood:'Auto',thinking:true,buddy:'Perched',paper:'Polka dots',pixel:true,bounce:true,dancers:true,bubbleOn:true,custom:true,tones:false,clicks:false,level:25};
+ try{localStorage.removeItem('pinkbyte.activation.v1');localStorage.removeItem('pinkbyte.activation.v1.sent')}catch{}
  let cfg={...defaults},hiddenControl,playing,audio,drag=false,wall='',lastX=80,lastY=80;
  try{Object.assign(cfg,JSON.parse(localStorage.getItem(key)));wall=localStorage.getItem(key+'.wall')||''}catch{}
  if(cfg.pack!=='Pixel')cfg.pack='Chiikawa';
@@ -110,7 +112,14 @@ header{background:linear-gradient(white,#ffd0e7,#ffe3f1);margin:0 -15px 8px;padd
  html.toggleAttribute('data-pb-plain',!cfg.pixel);
  html.style.setProperty('--pb-face',cfg.pixel?'Pinkbyte,"Segoe UI",sans-serif':'"Segoe UI",sans-serif');
  const paper={Blush:'linear-gradient(#fff8fb,#ffdae9)',Lavender:'linear-gradient(#fdf8ff,#ded4fc)',Custom:wall.startsWith('data:image/')?'url("'+wall+'") center/cover no-repeat fixed':''};
+ const dark=cfg.mode==='Dark';
+ html.toggleAttribute('data-pb-dark',dark);host.toggleAttribute('night',dark);
+ if(dark){
+  paper.Blush='linear-gradient(#552f48,#271722)';
+  paper.Lavender='linear-gradient(#463650,#201929)';
+ }
  html.style.setProperty('--pb-paper',paper[cfg.paper]||'');
+ $('look').parentElement.hidden=cfg.pack==='Pixel';
  try{localStorage.setItem(key,JSON.stringify(cfg))}catch{$('info').textContent='Preferences could not be saved.'}
  tick()
  }
@@ -149,7 +158,7 @@ header{background:linear-gradient(white,#ffd0e7,#ffe3f1);margin:0 -15px 8px;padd
  const stage=$('stage'),bubble=$('bubble'),past=$('past');
  past.prepend(bubble.querySelector('svg').cloneNode(true));
  const reduce=matchMedia('(prefers-reduced-motion:reduce)');
- const library={
+ const library={love:'https://media.tenor.com/GuVKY-g7Q4sAAAAi/chiikawa-love-gif.gif',
  "1": "https://media.tenor.com/VNW5nJcvkhcAAAAM/usagi-chiikawa.gif",
  "2": "https://media.tenor.com/b_o-d2Ci3EgAAAAm/dance.webp",
  "3": "https://media.tenor.com/1rGcK4C_QfcAAAAM/%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80-%EC%9A%B8%EB%B3%B4-%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80-%EC%9A%B8%EB%A8%B9.gif",
@@ -413,7 +422,7 @@ async function readAnimation(id,url){
  function dancers(){
  const paused=!!cfg.thinking&&!playing&&!reduce.matches;
  const pet=$('pet').firstElementChild;
- const pixel=cfg.pack==='Pixel',petID=pixel?(paused?36:37):(paused?16:6);
+ const pixel=cfg.pack==='Pixel',petID=pixel?(paused?36:37):(paused?16:cfg.look==='Chiikawa Love'?'love':6);
  const originalPet=library[pixel?37:6];
  if(pet.dataset.asset!==String(petID)){
  pet.classList.toggle('thinking',paused);pet.dataset.asset=petID;pet.referrerPolicy='no-referrer';pet.src=library[petID]

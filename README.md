@@ -18,5 +18,8 @@ Settings, song preferences and custom images stay in local storage. The Marketpl
 
 This is an independent fan theme. Spotify, Spicetify, Tenor and the character owners are unaffiliated. Linked artwork remains with its respective owners. Pixelify Sans is included under the SIL Open Font License in OFL.txt.
 
-### Optional installation count
-Clicking the count button in settings sends the theme name and a random locally saved installation ID to https://luuuwuly.luushelf.workers.dev/theme-count once. The database stores a hash for deduplication. The request does not include Spotify account details or listening history. Like other web requests, the host sees your network address. Skip the button to send nothing for this count. Clearing storage or switching devices can create another ID. The total includes past opt-ins even after uninstalling and is not a verified user count.
+## Appearance and companions
+
+Open **♡ Pinkbyte** and choose **Appearance → Dark** for plum polka dots. Light stays the default. Blush and Lavender adapt too. Your custom wallpaper stays in place.
+
+Choose **Chiikawa → Companion look → Chiikawa Love**. Pick Perched or Following. Turn off Thinking when paused to keep the hearts visible while paused.
