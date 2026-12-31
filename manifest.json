@@ -6,7 +6,7 @@
   "schemes": "color.ini",
   "readme": "README.md",
   "include": [
-    "https://cdn.jsdelivr.net/gh/luuuwuly/Pinkbyte@main/theme.js"
+    "https://cdn.jsdelivr.net/gh/luuuwuly/Pinkbyte@f6f77d5a4f6994683877d7fde93c6aa2c10ba16e/theme.js"
   ],
   "tags": [
     "pink",
